@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff9f3">
+<meta name="description" content="내 돈에 맞춰, 남은 날을 설계하다. 자린굴비 소비 관리 앱">
+<title>자린굴비 | 내 돈에 맞춰, 남은 날을 설계하다</title>
+<style>
+:root{--orange:#f47735;--brown:#6b3d25;--pale:#fff5ec;--bg:#fff9f3;--ink:#342b26;--muted:#8b817a;--line:#f0e5dc;--green:#4f8b62;--shadow:0 8px 28px #6b3d2510}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:520px;min-height:100dvh;margin:auto;background:var(--bg);padding-bottom:88px}
+header{position:sticky;top:0;z-index:5;background:#fff9f3ed;backdrop-filter:blur(12px);padding:18px 20px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0e5dc80}
+.logo{font-size:21px;font-weight:900;color:var(--brown);letter-spacing:-1px}.sub{font-size:11px;color:var(--muted);margin-top:3px}.iconbtn{background:white;border:1px solid var(--line);border-radius:13px;padding:9px 11px;color:var(--brown)}
+main{padding:18px 18px 24px}.screen{display:none}.screen.active{display:block}.eyebrow{font-size:12px;color:var(--muted);font-weight:700;margin:4px 0 8px}.title{font-size:24px;letter-spacing:-1px;font-weight:900;color:var(--brown);margin:0 0 16px}
+.card{background:white;border:1px solid var(--line);border-radius:22px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(135deg,#fff0e3,#fff9f3);border:1px solid #f8dfca;border-radius:24px;padding:20px;margin-bottom:14px}
+.hero .amount{font-size:34px;font-weight:900;color:var(--orange);letter-spacing:-1px;margin:7px 0}.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.progress{height:9px;background:#f6e9df;border-radius:99px;overflow:hidden;margin:12px 0 7px}.progress>i{display:block;height:100%;background:var(--orange);border-radius:99px;width:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{padding:15px;background:white;border:1px solid var(--line);border-radius:18px;text-align:left;color:var(--brown);font-weight:800}.quick span{display:block;font-size:22px;margin-bottom:8px}
+h3{font-size:16px;color:var(--brown);margin:18px 0 10px}p{line-height:1.55}.task{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{accent-color:var(--orange);width:18px;height:18px}
+.btn{background:var(--orange);color:white;border-radius:14px;padding:13px 16px;font-weight:800}.btn.secondary{background:#fff1e6;color:var(--orange);border:1px solid #ffddc7}.btn.ghost{background:white;color:var(--brown);border:1px solid var(--line)}.btn.full{width:100%;margin-top:8px}
+.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin:0 0 6px}.field input,.field select{width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fffdfb;color:var(--ink);outline-color:var(--orange)}
+.tabs{display:flex;gap:7px;margin:0 0 14px;overflow:auto}.tab{white-space:nowrap;padding:9px 13px;border-radius:99px;background:#f6eee8;color:var(--muted);font-weight:700}.tab.active{background:var(--orange);color:white}
+.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item .emoji{font-size:24px}.item .info{flex:1}.item strong{display:block;font-size:14px}.item small{color:var(--muted)}
+.badge{font-size:11px;padding:5px 8px;border-radius:99px;background:#fff1e6;color:var(--orange);font-weight:800}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;box-shadow:0 -5px 24px #342b2610;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:10;border-top:1px solid var(--line)}
+.nav button{background:transparent;color:#a69a91;font-size:10px;font-weight:700;padding:5px 0}.nav button b{display:block;font-size:20px;margin-bottom:3px}.nav button.active{color:var(--orange)}
+.notice{background:#f3f8f1;border:1px solid #dcebd8;color:#426b49;border-radius:15px;padding:12px;font-size:13px;line-height:1.5}
+.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:13px}
+.stat{font-size:24px;font-weight:900;color:var(--brown)}.danger{color:#c65a43}.good{color:var(--green)}
+@media(min-width:600px){body{padding:24px 0}.app{border-radius:28px;overflow:hidden;box-shadow:0 15px 55px #39271918;min-height:850px}.nav{bottom:24px;border-radius:0 0 28px 28px}}
+</style>
+</head>
+<body><div class="app">
+<header><div><div class="logo">자린굴비 🐟</div><div class="sub">내 돈에 맞춰, 남은 날을 설계하다</div></div><button class="iconbtn" onclick="go('my')">⚙</button></header>
+<main>
+<section id="home" class="screen active">
+<div class="eyebrow" id="todayLabel">오늘의 소비 계획</div><h1 class="title">오늘은 얼마까지 써도 될까요?</h1>
+<div class="hero"><div class="row"><b>오늘의 소비 한도</b><span class="badge">예산 기준</span></div><div class="amount" id="dailyLimit">₩0</div><div class="muted" id="limitCaption">예산과 예정 지출을 입력해 주세요.</div><div class="progress"><i id="budgetBar"></i></div><div class="row muted"><span id="spentCaption">사용 ₩0</span><span id="remainCaption">잔여 ₩0</span></div></div>
+<div class="grid"><button class="quick" onclick="go('shopping')"><span>🧺</span>장보기 플랜</button><button class="quick" onclick="go('decision')"><span>🧮</span>구매 전 판단</button><button class="quick" onclick="go('vault')"><span>📦</span>보관함</button><button class="quick" onclick="go('report')"><span>📊</span>구매 리포트</button></div>
+<h3>오늘의 플랜</h3><div class="card"><label class="task"><input type="checkbox"> 장보기 리스트 확인하기</label><label class="task"><input type="checkbox"> 구매 전 예산 확인하기</label><label class="task"><input type="checkbox"> 소비 기록 남기기</label></div>
+<div class="notice">구매하지 않고 보류하는 것도 계획을 지키는 좋은 선택이에요. 필요한 소비부터 차근차근 결정해요.</div>
+</section>
+<section id="decision" class="screen"><div class="eyebrow">PURCHASE CHECK</div><h1 class="title">구매 전 예산 확인</h1><div class="card">
+<div class="field"><label>상품명</label><input id="productName" placeholder="예: 무선 헤드폰"></div><div class="field"><label>가격 (원)</label><input id="productPrice" type="number" min="0" placeholder="가격 입력"></div><div class="field"><label>구매 필요성</label><select id="need"><option value="need">지금 꼭 필요해요</option><option value="maybe">있으면 편리해요</option><option value="want">갖고 싶어요</option></select></div>
+<button class="btn full" onclick="judge()">구매 판단하기</button></div><div id="decisionResult"></div></section>
+<section id="shopping" class="screen"><div class="eyebrow">SHOPPING PLAN</div><h1 class="title">장보기 플랜</h1><div class="hero"><div class="muted">이번 주 장보기 예산</div><div class="amount" id="shoppingBudget">₩0</div><div class="progress"><i id="shoppingBar"></i></div><div class="row muted"><span id="shoppingSpent">사용 ₩0</span><span id="shoppingPercent">0%</span></div></div>
+<div class="card"><h3 style="margin-top:0">장보기 리스트</h3><div class="row"><span class="muted">필요한 품목을 추가하고 구매 여부를 체크하세요.</span><button class="btn secondary" onclick="addGrocery()">+ 추가</button></div><div id="groceryList"></div></div>
+<div class="card"><h3 style="margin-top:0">장보기 목표</h3><div class="field"><input id="shoppingGoal" value="이번 주 장보기 예산 지키기" onchange="saveGoal()"></div><div class="muted">할인보다 필요한 품목을 먼저 확인해요.</div></div></section>
+<section id="vault" class="screen"><div class="eyebrow">SAVE FOR LATER</div><h1 class="title">보관함</h1><div class="tabs"><button class="tab active" onclick="filterVault('all',this)">전체</button><button class="tab" onclick="filterVault('고민 중',this)">고민 중</button><button class="tab" onclick="filterVault('나중에',this)">나중에</button></div><div class="card" id="vaultList"></div></section>
+<section id="report" class="screen"><div class="eyebrow">SPENDING REPORT</div><h1 class="title">구매 리포트</h1><div class="hero"><div class="muted">이번 달 사용 금액</div><div class="amount" id="reportSpent">₩0</div><div class="muted" id="reportBudget">예산 ₩0 중 0% 사용</div><div class="progress"><i id="reportBar"></i></div></div><div class="card"><h3 style="margin-top:0">소비 기록</h3><div id="expenseList"></div><button class="btn secondary full" onclick="recordExpense()">+ 소비 기록 추가</button></div><div class="notice">리포트의 절약 금액은 실제 구매 가격 또는 확인된 지출 기록을 기준으로 계산해야 해요. 단순 할인 노출은 절약으로 계산하지 않습니다.</div></section>
+<section id="my" class="screen"><div class="eyebrow">MY BUDGET</div><h1 class="title">내 예산 관리</h1><div class="card"><div class="field"><label>이번 달 생활비 예산 (원)</label><input id="budgetInput" type="number" min="0"></div><div class="field"><label>이번 달 사용 금액 (원)</label><input id="spentInput" type="number" min="0"></div><div class="field"><label>남은 예산 기간 (일)</label><input id="daysInput" type="number" min="1" value="30"></div><div class="field"><label>예정 지출 합계 (원)</label><input id="fixedInput" type="number" min="0" value="0"></div><div class="field"><label>이번 주 장보기 예산 (원)</label><input id="shopBudgetInput" type="number" min="0" value="200000"></div><button class="btn full" onclick="saveBudget()">예산 저장하기</button></div><button class="btn ghost full" onclick="resetApp()">저장 데이터 초기화</button><p class="muted">현재 버전은 브라우저의 로컬 저장소에 데이터를 보관하는 프로토타입입니다. 계정 연동·기기 간 동기화·실시간 매장 가격 데이터는 포함되어 있지 않습니다.</p></section>
+</main>
+<nav class="nav"><button class="active" data-screen="home" onclick="go('home')"><b>⌂</b>홈</button><button data-screen="shopping" onclick="go('shopping')"><b>🧺</b>장보기</button><button data-screen="vault" onclick="go('vault')"><b>▣</b>보관함</button><button data-screen="report" onclick="go('report')"><b>▥</b>리포트</button><button data-screen="my" onclick="go('my')"><b>♙</b>마이</button></nav>
+</div>
+<script>
+const KEY='jarin-gulbi-v1';
+const defaults={budget:320000,spent:128400,days:30,fixed:0,shopBudget:200000,groceries:[{name:'토마토',qty:'1팩',done:false},{name:'바나나',qty:'1송이',done:false},{name:'우유',qty:'1L',done:false}],vault:[],expenses:[],goal:'이번 주 장보기 예산 지키기'};
+let state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};
+const won=n=>'₩'+Math.max(0,Number(n)||0).toLocaleString('ko-KR');
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));window.scrollTo(0,0);render()}
+function daily(){return Math.max(0,Math.floor((state.budget-state.spent-state.fixed)/Math.max(1,state.days)))}
+function render(){
+document.getElementById('dailyLimit').textContent=won(daily());document.getElementById('limitCaption').textContent=`남은 기간 ${state.days}일 · 예정 지출 ${won(state.fixed)} 반영`;document.getElementById('spentCaption').textContent='사용 '+won(state.spent);document.getElementById('remainCaption').textContent='잔여 '+won(state.budget-state.spent);document.getElementById('budgetBar').style.width=Math.min(100,state.spent/Math.max(1,state.budget)*100)+'%';
+document.getElementById('shoppingBudget').textContent=won(state.shopBudget);let bought=state.groceries.filter(x=>x.done).length;document.getElementById('shoppingSpent').textContent=`구매 완료 ${bought}/${state.groceries.length}`;document.getElementById('shoppingPercent').textContent=Math.round(bought/Math.max(1,state.groceries.length)*100)+'%';document.getElementById('shoppingBar').style.width=(bought/Math.max(1,state.groceries.length)*100)+'%';
+document.getElementById('groceryList').innerHTML=state.groceries.length?state.groceries.map((x,i)=>`<div class="item"><input type="checkbox" ${x.done?'checked':''} onchange="toggleGrocery(${i})"><div class="info"><strong style="${x.done?'text-decoration:line-through;color:#aaa':''}">${esc(x.name)}</strong><small>${esc(x.qty||'')}</small></div><button class="iconbtn" onclick="removeGrocery(${i})">삭제</button></div>`).join(''):'<div class="empty">아직 등록한 품목이 없어요.</div>';
+document.getElementById('vaultList').innerHTML=state.vault.length?state.vault.map((x,i)=>`<div class="item"><div class="emoji">📦</div><div class="info"><strong>${esc(x.name)}</strong><small>${won(x.price)} · ${x.status}</small></div><button class="iconbtn" onclick="removeVault(${i})">삭제</button></div>`).join(''):'<div class="empty">구매 판단에서 보류한 상품이 여기에 모여요.</div>';
+document.getElementById('reportSpent').textContent=won(state.spent);document.getElementById('reportBudget').textContent=`예산 ${won(state.budget)} 중 ${Math.round(state.spent/Math.max(1,state.budget)*100)}% 사용`;document.getElementById('reportBar').style.width=Math.min(100,state.spent/Math.max(1,state.budget)*100)+'%';
+document.getElementById('expenseList').innerHTML=state.expenses.length?state.expenses.map(x=>`<div class="item"><div class="info"><strong>${esc(x.name)}</strong><small>${new Date(x.date).toLocaleDateString('ko-KR')}</small></div><b>${won(x.price)}</b></div>`).join(''):'<div class="empty">아직 소비 기록이 없어요.</div>';
+document.getElementById('budgetInput').value=state.budget;document.getElementById('spentInput').value=state.spent;document.getElementById('daysInput').value=state.days;document.getElementById('fixedInput').value=state.fixed;document.getElementById('shopBudgetInput').value=state.shopBudget;document.getElementById('shoppingGoal').value=state.goal;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveBudget(){state.budget=+budgetInput.value||0;state.spent=+spentInput.value||0;state.days=Math.max(1,+daysInput.value||1);state.fixed=+fixedInput.value||0;state.shopBudget=+shopBudgetInput.value||0;persist();alert('예산을 저장했어요.')}
+function judge(){let name=productName.value.trim(),price=+productPrice.value||0,needVal=need.value;if(!name||price<=0){alert('상품명과 가격을 입력해 주세요.');return}let remaining=state.budget-state.spent-state.fixed;let verdict=price<=remaining&&needVal==='need'?'구매를 고려할 수 있어요':price<=remaining?'한 번 더 생각해 봐요':'지금은 보류를 추천해요';let why=price>remaining?`예정 지출을 반영한 가용 예산보다 ${won(price-remaining)} 초과해요.`:needVal==='need'?'필요한 상품이며 입력된 예산 범위 안에 있어요.':'예산 안에 있지만 필요성을 다시 확인해 보는 것이 좋아요.';document.getElementById('decisionResult').innerHTML=`<div class="card"><span class="badge">입력 정보 기준 참고 결과</span><h3>${verdict}</h3><p>${why}</p><p class="muted">구매 후 예상 잔액: ${won(remaining-price)}</p><button class="btn secondary" onclick="saveVault('${esc(name)}',${price})">보관함에 담기</button> <button class="btn" onclick="buyNow('${esc(name)}',${price})">구매 완료 기록</button></div>`}
+function saveVault(name,price){state.vault.push({name,price,status:'고민 중'});persist();go('vault')}
+function buyNow(name,price){state.spent+=price;state.expenses.unshift({name,price,date:new Date().toISOString()});persist();alert('구매 기록을 저장했어요.');go('report')}
+function addGrocery(){let name=prompt('상품명을 입력해 주세요');if(!name)return;let qty=prompt('수량을 입력해 주세요','1개')||'1개';state.groceries.push({name,qty,done:false});persist()}
+function toggleGrocery(i){state.groceries[i].done=!state.groceries[i].done;persist()}
+function removeGrocery(i){state.groceries.splice(i,1);persist()}
+function removeVault(i){state.vault.splice(i,1);persist()}
+function filterVault(status,el){document.querySelectorAll('#vault~.tabs .tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('vaultList').innerHTML=state.vault.filter(x=>status==='all'||x.status===status).map((x,i)=>`<div class="item"><div class="emoji">📦</div><div class="info"><strong>${esc(x.name)}</strong><small>${won(x.price)} · ${x.status}</small></div><button class="iconbtn" onclick="removeVault(${i})">삭제</button></div>`).join('')||'<div class="empty">해당 상품이 없어요.</div>'}
+function recordExpense(){let name=prompt('소비 항목을 입력해 주세요');if(!name)return;let price=+(prompt('금액(원)을 입력해 주세요')||0);if(price<=0)return;state.spent+=price;state.expenses.unshift({name,price,date:new Date().toISOString()});persist()}
+function saveGoal(){state.goal=shoppingGoal.value;persist()}
+function resetApp(){if(confirm('이 브라우저에 저장된 자린굴비 데이터를 모두 초기화할까요?')){localStorage.removeItem(KEY);state={...defaults,groceries:defaults.groceries.map(x=>({...x})),vault:[],expenses:[]};render()}}
+render();
+</script></body></html>
